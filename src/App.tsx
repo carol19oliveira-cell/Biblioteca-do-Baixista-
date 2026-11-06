@@ -403,16 +403,19 @@ export default function App() {
 
             <div className="space-y-1">
               <p className="text-slate-400 text-sm font-medium">
-                De <span className="line-through text-red-500 font-bold">R$ 99</span> por apenas
+                De <span className="line-through text-red-500 font-bold">R$ 137,90</span> por apenas
               </p>
               <div className="flex items-center justify-center gap-2">
                 <span className="text-3xl md:text-4xl font-extrabold text-brand-orange">R$</span>
                 <span className="text-7xl md:text-8xl font-black font-display text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-100 to-slate-400 leading-none drop-shadow-md px-2">
-                  57,90
+                  87,90
                 </span>
               </div>
-              <p className="text-2xs font-mono text-brand-amber uppercase tracking-widest pt-2">
-                * Pagamento único. Sem mensalidades.
+              <p className="text-sm font-semibold text-slate-200 pt-1">
+                Parcele no Pix ou no cartão
+              </p>
+              <p className="text-2xs font-mono text-brand-amber uppercase tracking-widest pt-1">
+                * Acesso vitalício. Sem mensalidades.
               </p>
 
               <div className="pt-6 pb-4 border-t border-white/[0.05] text-left max-w-xs md:max-w-sm mx-auto space-y-2.5">
@@ -498,7 +501,7 @@ export default function App() {
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
-        price={57.9}
+        price={87.9}
       />
     </div>
   );
