@@ -43,6 +43,43 @@
   animation-play-state: paused;
 }
 
+/* Black Friday marquee banner */
+@keyframes blackfriday-marquee {
+  0% {
+    transform: translate(0);
+  }
+  100% {
+    transform: translate(-50%);
+  }
+}
+
+.animate-blackfriday-marquee {
+  will-change: transform;
+  width: max-content;
+  animation: 56s linear infinite blackfriday-marquee;
+  display: flex;
+}
+
+/* Animated clock hands for top urgency banner */
+@keyframes clock-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.clock-hand-hour {
+  transform-origin: 12px 12px;
+  animation: 12s linear infinite clock-rotate;
+}
+
+.clock-hand-minute {
+  transform-origin: 12px 12px;
+  animation: 2.5s linear infinite clock-rotate;
+}
+
 /* Hide scrollbar utility */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
