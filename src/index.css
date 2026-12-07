@@ -56,7 +56,7 @@
 .animate-blackfriday-marquee {
   will-change: transform;
   width: max-content;
-  animation: 56s linear infinite blackfriday-marquee;
+  animation: 140s linear infinite blackfriday-marquee;
   display: flex;
 }
 

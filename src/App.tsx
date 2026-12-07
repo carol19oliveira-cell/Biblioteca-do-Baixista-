@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import { 
   Check, 
@@ -114,7 +114,11 @@ function BlackFridayMarquee({ className = "" }: { className?: string }) {
               >
                 <span className="text-yellow-400">BLACK FRIDAY</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
-                <span className="text-white">40% OFF</span>
+                <span className="text-white">ÚLTIMO DIA</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
+                <span className="text-yellow-400">40% OFF</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
+                <span className="text-white">ÚLTIMO DIA</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
               </span>
             ))}
@@ -127,33 +131,6 @@ function BlackFridayMarquee({ className = "" }: { className?: string }) {
 
 export default function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-
-  // Countdown Timer of 15 minutes
-  const [timeLeft, setTimeLeft] = useState(() => {
-    const saved = localStorage.getItem("bass_countdown_time");
-    if (saved) {
-      const parsed = parseInt(saved, 10);
-      if (!isNaN(parsed) && parsed > 0) return parsed;
-    }
-    return 15 * 60;
-  });
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        const nextTime = prev <= 1 ? 15 * 60 : prev - 1;
-        localStorage.setItem("bass_countdown_time", nextTime.toString());
-        return nextTime;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
 
   // Helper to render lucide icons dynamically
   const renderIcon = (name: string) => {
@@ -194,10 +171,13 @@ export default function App() {
 
       {/* Header Announcement Badge */}
       <div className="w-full bg-gradient-to-r from-[#090d20] via-[#2b1407] to-[#090d20] border-b border-brand-orange/40 py-2.5 px-2 sm:px-4 text-center relative z-50">
-        <p className="text-[9.5px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.04em] sm:tracking-[0.14em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2.5 whitespace-nowrap">
+        <p className="text-[9px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.02em] sm:tracking-[0.14em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2.5 whitespace-nowrap">
           <AnimatedClockIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-brand-amber">
-            BLACK FRIDAY ANTECIPADA — TERMINA EM BREVE
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true">🚨</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-brand-amber">
+              ÚLTIMO DIA DE BLACK FRIDAY — TERMINA HOJE À NOITE!
+            </span>
           </span>
           <AnimatedClockIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
         </p>
@@ -249,7 +229,7 @@ export default function App() {
               Uma biblioteca de frases <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-amber font-extrabold">EXCLUSIVAS</span> e de alto impacto para você estudar, adaptar e desenvolver linhas de baixo que realmente chamam atenção.
             </p>
             
-            <div className="flex justify-center items-center">
+            <div className="flex flex-col items-center gap-2.5">
               <button 
                 onClick={handleScrollToOffer}
                 className="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-orange to-brand-amber font-extrabold text-white text-sm tracking-wide uppercase hover:opacity-90 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-brand-orange/25 group"
@@ -257,6 +237,9 @@ export default function App() {
                 Garantir Minha Biblioteca
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
+              <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-brand-amber">
+                ⏳ 40% DE DESCONTO — TERMINA HOJE À NOITE!
+              </p>
             </div>
           </div>
         </section>
@@ -437,19 +420,11 @@ export default function App() {
           <div className="max-w-xl mx-auto px-6 text-center relative">
             <div className="absolute inset-0 bg-gradient-to-r from-brand-orange to-brand-amber rounded-3xl blur-2xl opacity-10 -z-10" />
 
-            {/* Urgency countdown timer */}
-            <div className="mb-6 inline-flex items-center gap-2 bg-brand-orange/10 border border-brand-orange/25 px-5 py-2.5 rounded-full shadow-inner animate-pulse">
-              <Clock className="w-4 h-4 text-brand-orange" />
-              <span className="text-sm md:text-base font-semibold text-white tracking-wide">
-                Desconto Especial Expira em: <span className="text-brand-orange font-mono font-bold">{formatTime(timeLeft)}</span>
-              </span>
-            </div>
-
             {/* Golden Badge Border styling */}
             <div className="relative rounded-2xl p-7 sm:p-8 md:p-12 bg-gradient-to-b from-[#121634]/90 to-brand-card/90 border border-brand-orange/30 shadow-2xl space-y-8">
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <span className="px-4 py-1.5 rounded-full bg-brand-orange text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md shadow-brand-orange/20">
-                  ESPECIAL BLACK FRIDAY
+                  ÚLTIMO DIA — BLACK FRIDAY
                 </span>
                 <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-extrabold uppercase tracking-wider">
                   40% OFF
@@ -461,7 +436,7 @@ export default function App() {
                   Desbloqueie Sua Biblioteca de Frases!
                 </h3>
                 <p className="text-sm sm:text-base font-mono uppercase tracking-[0.2em] text-brand-amber font-bold pt-1">
-                  POR APENAS
+                  ÚLTIMAS HORAS!
                 </p>
 
                 <div className="pt-2 space-y-1">
@@ -528,6 +503,10 @@ export default function App() {
                 QUERO MEU ACESSO AGORA
                 <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
               </motion.a>
+
+              <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-brand-amber drop-shadow-[0_2px_10px_rgba(234,179,8,0.25)] pt-1">
+                ⏳ O PREÇO DE BLACK FRIDAY ACABA HOJE À NOITE!
+              </p>
 
               {/* Secure checkout seals */}
               <div className="flex justify-center items-center gap-6 text-[10px] font-mono text-slate-400 pt-2 border-t border-white/[0.04]">
