@@ -112,14 +112,16 @@ function BlackFridayMarquee({ className = "" }: { className?: string }) {
                 key={`${setIdx}-${itemIdx}`}
                 className="inline-flex items-center gap-3 px-4 font-display font-black text-xs sm:text-sm uppercase tracking-[0.22em]"
               >
-                <span className="text-yellow-400">BLACK FRIDAY</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
-                <span className="text-white">ÚLTIMO DIA</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
                 <span className="text-yellow-400">40% OFF</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
-                <span className="text-white">ÚLTIMO DIA</span>
+                <span className="text-white">ÚLTIMAS HORAS</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
+                <span className="text-yellow-400">DESCONTO PRORROGADO</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
+                <span className="text-white">40% OFF</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
+                <span className="text-yellow-400">ÚLTIMAS HORAS</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
               </span>
             ))}
           </div>
@@ -176,7 +178,7 @@ export default function App() {
           <span className="inline-flex items-center gap-1.5">
             <span aria-hidden="true">🚨</span>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-brand-amber">
-              ÚLTIMO DIA DE BLACK FRIDAY — TERMINA HOJE À NOITE!
+              DESCONTO PRORROGADO — APROVEITE AS ÚLTIMAS HORAS!
             </span>
           </span>
           <AnimatedClockIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
@@ -238,7 +240,7 @@ export default function App() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-brand-amber">
-                ⏳ 40% DE DESCONTO — TERMINA HOJE À NOITE!
+                ⏳ 40% DE DESCONTO — POR MAIS ALGUMAS HORAS!
               </p>
             </div>
           </div>
@@ -423,9 +425,6 @@ export default function App() {
             {/* Golden Badge Border styling */}
             <div className="relative rounded-2xl p-7 sm:p-8 md:p-12 bg-gradient-to-b from-[#121634]/90 to-brand-card/90 border border-brand-orange/30 shadow-2xl space-y-8">
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="px-4 py-1.5 rounded-full bg-brand-orange text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md shadow-brand-orange/20">
-                  ÚLTIMO DIA — BLACK FRIDAY
-                </span>
                 <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-extrabold uppercase tracking-wider">
                   40% OFF
                 </span>
@@ -443,7 +442,7 @@ export default function App() {
                   <p className="text-slate-400 text-sm font-medium flex flex-wrap items-center justify-center gap-2">
                     <span>Preço Normal</span>
                     <span className="line-through text-red-400 font-bold text-base">R$ 97,90</span>
-                    <span>— Só Hoje:</span>
+                    <span>— Agora por:</span>
                   </p>
                   <div className="flex items-baseline justify-center gap-1.5 pt-1">
                     <span className="text-3xl md:text-4xl font-extrabold text-brand-orange">R$</span>
@@ -505,7 +504,7 @@ export default function App() {
               </motion.a>
 
               <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-brand-amber drop-shadow-[0_2px_10px_rgba(234,179,8,0.25)] pt-1">
-                ⏳ O PREÇO DE BLACK FRIDAY ACABA HOJE À NOITE!
+                ⏳ APROVEITE AS ÚLTIMAS HORAS COM 40% DE DESCONTO!
               </p>
 
               {/* Secure checkout seals */}
