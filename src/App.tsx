@@ -237,7 +237,7 @@ export default function App() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-yellow-300/95">
-                🎁 APROVEITE A CONDIÇÃO ESPECIAL DE NATAL
+                🎁 APROVEITE SEUS 40% DE DESCONTO DE NATAL
               </p>
             </div>
           </div>
@@ -509,7 +509,7 @@ export default function App() {
               </motion.a>
 
               <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-yellow-300 drop-shadow-[0_2px_10px_rgba(234,179,8,0.28)] pt-1">
-                🎁 CONDIÇÃO ESPECIAL DE NATAL POR TEMPO LIMITADO
+                🎄 40% DE DESCONTO POR TEMPO LIMITADO
               </p>
 
               {/* Secure checkout seals */}
