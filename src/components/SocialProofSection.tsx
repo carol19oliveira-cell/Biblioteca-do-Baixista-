@@ -594,20 +594,20 @@ export default function SocialProofSection({ prints = DEFAULT_CUSTOMER_PRINTS }:
           <div className="inline-flex flex-col items-center gap-1.5 max-w-2xl mx-auto">
             {/* Elegant glowing divider */}
             <div className="flex items-center justify-center gap-3 w-full">
-              <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-brand-orange/40 to-transparent" />
-              <div className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
-              <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-brand-orange/40 to-transparent" />
+              <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
+              <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.7)] animate-twinkle-soft" />
+              <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
             </div>
 
-            <p className="text-lg sm:text-xl md:text-2xl font-display font-extrabold uppercase italic tracking-tight text-white drop-shadow-[0_2px_12px_rgba(249,115,22,0.25)]">
-              Agora é sua vez
+            <p className="text-lg sm:text-xl md:text-2xl font-display font-extrabold uppercase italic tracking-tight text-white drop-shadow-[0_2px_12px_rgba(234,179,8,0.28)]">
+              AGORA É A SUA VEZ!
             </p>
 
             <a
               href="#cta-section"
-              className="inline-flex items-center gap-1.5 text-xs md:text-sm font-mono uppercase tracking-wider text-brand-orange hover:text-brand-amber transition-colors group"
+              className="inline-flex items-center gap-1.5 text-xs md:text-sm font-mono font-semibold uppercase tracking-wider text-yellow-400 hover:text-amber-200 transition-colors group"
             >
-              <span>Aproveitar oferta especial</span>
+              <span>APROVEITE O DESCONTO ESPECIAL DE NATAL!</span>
               <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
             </a>
           </div>

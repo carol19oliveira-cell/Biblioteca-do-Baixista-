@@ -43,8 +43,8 @@
   animation-play-state: paused;
 }
 
-/* Black Friday marquee banner */
-@keyframes blackfriday-marquee {
+/* Christmas marquee banner */
+@keyframes christmas-marquee {
   0% {
     transform: translate(0);
   }
@@ -53,31 +53,34 @@
   }
 }
 
-.animate-blackfriday-marquee {
+.animate-christmas-marquee {
   will-change: transform;
   width: max-content;
-  animation: 140s linear infinite blackfriday-marquee;
+  animation: 140s linear infinite christmas-marquee;
   display: flex;
 }
 
-/* Animated clock hands for top urgency banner */
-@keyframes clock-rotate {
-  0% {
-    transform: rotate(0deg);
+/* Discreet golden Christmas twinkle lights */
+@keyframes twinkle-soft {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
   }
-  100% {
-    transform: rotate(360deg);
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
   }
 }
 
-.clock-hand-hour {
-  transform-origin: 12px 12px;
-  animation: 12s linear infinite clock-rotate;
+.animate-twinkle-soft {
+  animation: twinkle-soft 3.6s ease-in-out infinite;
 }
 
-.clock-hand-minute {
-  transform-origin: 12px 12px;
-  animation: 2.5s linear infinite clock-rotate;
+@media (prefers-reduced-motion: reduce) {
+  .animate-christmas-marquee,
+  .animate-twinkle-soft {
+    animation: none;
+  }
 }
 
 /* Hide scrollbar utility */

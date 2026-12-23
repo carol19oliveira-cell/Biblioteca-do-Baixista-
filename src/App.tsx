@@ -80,47 +80,29 @@ const benefitsData: BenefitCard[] = [
   }
 ];
 
-function AnimatedClockIcon({ className = "w-4 h-4 text-brand-orange" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="10" />
-      <line x1="12" y1="12" x2="12" y2="8" className="clock-hand-hour" />
-      <line x1="12" y1="12" x2="12" y2="5.5" className="clock-hand-minute" />
-    </svg>
-  );
-}
-
-function BlackFridayMarquee({ className = "" }: { className?: string }) {
+function ChristmasMarquee({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`w-full bg-black border-y border-yellow-400/45 py-2.5 overflow-hidden select-none shadow-lg shadow-black/50 ${className}`}
+      className={`w-full bg-gradient-to-r from-[#09090b] via-[#1a070a] to-[#09090b] border-y border-yellow-400/45 py-2.5 overflow-hidden select-none shadow-lg shadow-black/50 ${className}`}
     >
-      <div className="animate-blackfriday-marquee">
+      <div className="animate-christmas-marquee">
         {[0, 1].map((setIdx) => (
           <div key={setIdx} className="flex items-center shrink-0">
-            {Array.from({ length: 10 }).map((_, itemIdx) => (
+            {Array.from({ length: 8 }).map((_, itemIdx) => (
               <span
                 key={`${setIdx}-${itemIdx}`}
-                className="inline-flex items-center gap-3 px-4 font-display font-black text-xs sm:text-sm uppercase tracking-[0.22em]"
+                className="inline-flex items-center gap-3 px-4 font-display font-black text-xs sm:text-sm uppercase tracking-[0.2em]"
               >
-                <span className="text-yellow-400">40% OFF</span>
+                <span aria-hidden="true">🎄</span>
+                <span className="text-yellow-400">ESPECIAL DE NATAL</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
-                <span className="text-white">ÚLTIMAS HORAS</span>
+                <span className="text-white">40% DE DESCONTO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
-                <span className="text-yellow-400">DESCONTO PRORROGADO</span>
+                <span className="text-amber-100">POR TEMPO LIMITADO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
-                <span className="text-white">40% OFF</span>
+                <span className="text-yellow-400">ESPECIAL DE NATAL</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
-                <span className="text-yellow-400">ÚLTIMAS HORAS</span>
+                <span className="text-white">40% DE DESCONTO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
               </span>
             ))}
@@ -172,19 +154,22 @@ export default function App() {
       <div className="absolute bottom-[20%] left-[-15%] w-[600px] h-[600px] ambient-glow-orange pointer-events-none opacity-30" />
 
       {/* Header Announcement Badge */}
-      <div className="w-full bg-gradient-to-r from-[#090d20] via-[#2b1407] to-[#090d20] border-b border-brand-orange/40 py-2.5 px-2 sm:px-4 text-center relative z-50">
-        <p className="text-[9px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.02em] sm:tracking-[0.14em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2.5 whitespace-nowrap">
-          <AnimatedClockIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
+      <div className="w-full bg-gradient-to-r from-[#2e090d] via-[#6b121b] to-[#2e090d] border-b border-yellow-400/45 py-2.5 px-3 sm:px-4 text-center relative z-50 shadow-md shadow-black/40">
+        <p className="text-[10px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.04em] sm:tracking-[0.12em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.9)] animate-twinkle-soft hidden sm:inline-block" aria-hidden="true" />
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true">🚨</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-100 to-brand-amber">
-              DESCONTO PRORROGADO — APROVEITE AS ÚLTIMAS HORAS!
+            <span aria-hidden="true">🎄</span>
+            <span>
+              CONDIÇÃO ESPECIAL DE NATAL — APROVEITE{" "}
+              <span className="text-yellow-300 drop-shadow-[0_0_10px_rgba(253,224,71,0.45)]">
+                40% DE DESCONTO!
+              </span>
             </span>
           </span>
-          <AnimatedClockIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-orange flex-shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.9)] animate-twinkle-soft hidden sm:inline-block" style={{ animationDelay: "1.4s" }} aria-hidden="true" />
         </p>
       </div>
-      <BlackFridayMarquee className="relative z-40 border-t-0" />
+      <ChristmasMarquee className="relative z-40 border-t-0" />
 
       <main className="w-full space-y-24 py-12 md:py-20">
         
@@ -200,11 +185,23 @@ export default function App() {
             </h1>
           </div>
 
-          {/* Cover Artwork directly below headline */}
+          {/* Cover Artwork directly below headline with discreet golden Christmas light accents */}
           <div className="w-full max-w-sm md:max-w-md mx-auto aspect-square relative group">
+            {/* Discreet golden twinkling points outside the cover frame */}
+            <span className="pointer-events-none absolute -top-3 -left-3 w-2 h-2 rounded-full bg-yellow-300 shadow-[0_0_12px_rgba(253,224,71,0.95)] animate-twinkle-soft z-20" aria-hidden="true" />
+            <span className="pointer-events-none absolute top-1/4 -right-4 w-1.5 h-1.5 rounded-full bg-amber-200 shadow-[0_0_10px_rgba(253,230,138,0.9)] animate-twinkle-soft z-20" style={{ animationDelay: "1.1s" }} aria-hidden="true" />
+            <span className="pointer-events-none absolute -top-4 right-10 w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_10px_rgba(250,204,21,0.9)] animate-twinkle-soft z-20" style={{ animationDelay: "2s" }} aria-hidden="true" />
+            <span className="pointer-events-none absolute bottom-1/3 -left-4 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_10px_rgba(253,224,71,0.85)] animate-twinkle-soft z-20" style={{ animationDelay: "0.7s" }} aria-hidden="true" />
+            <span className="pointer-events-none absolute -bottom-3 -right-3 w-2 h-2 rounded-full bg-yellow-300 shadow-[0_0_12px_rgba(253,224,71,0.95)] animate-twinkle-soft z-20" style={{ animationDelay: "1.7s" }} aria-hidden="true" />
+            <span className="pointer-events-none absolute -bottom-3 left-12 w-1 h-1 rounded-full bg-amber-200 shadow-[0_0_8px_rgba(253,230,138,0.9)] animate-twinkle-soft z-20" style={{ animationDelay: "2.5s" }} aria-hidden="true" />
+            <Sparkles className="pointer-events-none absolute -top-5 right-2 w-4 h-4 text-yellow-300/80 animate-twinkle-soft z-20" style={{ animationDelay: "0.5s" }} aria-hidden="true" />
+            <Sparkles className="pointer-events-none absolute -bottom-5 left-2 w-3.5 h-3.5 text-yellow-300/75 animate-twinkle-soft z-20" style={{ animationDelay: "1.8s" }} aria-hidden="true" />
+
+            {/* Subtle warm golden & deep crimson ambient glow behind frame */}
+            <div className="absolute -inset-2 bg-gradient-to-tr from-[#6b121b]/35 via-brand-amber/20 to-yellow-400/30 rounded-3xl blur-xl opacity-55 group-hover:opacity-75 transition-opacity duration-500 pointer-events-none" />
             {/* Glowing border frame */}
             <div className="absolute inset-0 bg-gradient-to-tr from-brand-orange to-brand-amber rounded-2xl blur opacity-35 group-hover:opacity-60 transition-opacity duration-300" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-brand-orange/40 via-white/5 to-brand-amber/40 rounded-2xl p-[1px]">
+            <div className="absolute inset-0 bg-gradient-to-tr from-yellow-400/45 via-[#6b121b]/30 to-brand-amber/45 rounded-2xl p-[1px]">
               <div className="h-full w-full bg-brand-dark rounded-2xl overflow-hidden relative">
                 <img
                   src={packCover || "/images/cover.webp"}
@@ -239,8 +236,8 @@ export default function App() {
                 Garantir Minha Biblioteca
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-brand-amber">
-                ⏳ 40% DE DESCONTO — POR MAIS ALGUMAS HORAS!
+              <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-yellow-300/95">
+                🎁 APROVEITE A CONDIÇÃO ESPECIAL DE NATAL
               </p>
             </div>
           </div>
@@ -417,26 +414,34 @@ export default function App() {
 
         {/* ================= CTA BUY SECTION ================= */}
         <section id="cta-section" className="py-12 relative z-10 w-full">
-          <BlackFridayMarquee className="py-3 mb-10" />
+          <ChristmasMarquee className="py-3 mb-10" />
 
           <div className="max-w-xl mx-auto px-6 text-center relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-orange to-brand-amber rounded-3xl blur-2xl opacity-10 -z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#6b121b]/40 via-brand-amber/20 to-[#6b121b]/40 rounded-3xl blur-2xl opacity-30 -z-10" />
 
-            {/* Golden Badge Border styling */}
-            <div className="relative rounded-2xl p-7 sm:p-8 md:p-12 bg-gradient-to-b from-[#121634]/90 to-brand-card/90 border border-brand-orange/30 shadow-2xl space-y-8">
+            {/* Golden & Christmas Accent Border styling */}
+            <div className="relative rounded-2xl p-7 sm:p-8 md:p-12 bg-gradient-to-b from-[#161224]/95 to-brand-card/95 border border-yellow-400/35 shadow-[0_20px_60px_rgba(0,0,0,0.55),0_0_35px_rgba(107,18,27,0.25)] space-y-8">
+              {/* Subtle festive corner sparkles */}
+              <span className="pointer-events-none absolute top-4 left-4 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)] animate-twinkle-soft" aria-hidden="true" />
+              <span className="pointer-events-none absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)] animate-twinkle-soft" style={{ animationDelay: "1.5s" }} aria-hidden="true" />
+              <span className="pointer-events-none absolute bottom-4 left-4 w-1 h-1 rounded-full bg-amber-200/80 shadow-[0_0_6px_rgba(253,230,138,0.8)] animate-twinkle-soft" style={{ animationDelay: "2.1s" }} aria-hidden="true" />
+              <span className="pointer-events-none absolute bottom-4 right-4 w-1 h-1 rounded-full bg-amber-200/80 shadow-[0_0_6px_rgba(253,230,138,0.8)] animate-twinkle-soft" style={{ animationDelay: "0.8s" }} aria-hidden="true" />
+
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-extrabold uppercase tracking-wider">
-                  40% OFF
+                <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4a0e14] via-[#6b121b] to-[#4a0e14] border border-yellow-400/45 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md shadow-black/40">
+                  🎄 PROMOÇÃO ESPECIAL DE NATAL
                 </span>
               </div>
 
               <div className="space-y-3">
-                <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight leading-snug">
-                  Desbloqueie Sua Biblioteca de Frases!
-                </h3>
-                <p className="text-sm sm:text-base font-mono uppercase tracking-[0.2em] text-brand-amber font-bold pt-1">
-                  ÚLTIMAS HORAS!
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md mx-auto">
+                  Comece 2027 com um arsenal de novas frases na manga e leve suas linhas de baixo a outro nível.
                 </p>
+                <div className="pt-2 flex justify-center">
+                  <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4a0e14] via-[#6b121b] to-[#4a0e14] border border-yellow-400/45 text-yellow-300 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-[0_0_16px_rgba(234,179,8,0.18)]">
+                    40% DE DESCONTO
+                  </span>
+                </div>
 
                 <div className="pt-2 space-y-1">
                   <p className="text-slate-400 text-sm font-medium flex flex-wrap items-center justify-center gap-2">
@@ -500,11 +505,11 @@ export default function App() {
                 <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:animate-shine" />
                 
                 QUERO MEU ACESSO AGORA
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 shrink-0" />
               </motion.a>
 
-              <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-brand-amber drop-shadow-[0_2px_10px_rgba(234,179,8,0.25)] pt-1">
-                ⏳ APROVEITE AS ÚLTIMAS HORAS COM 40% DE DESCONTO!
+              <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-yellow-300 drop-shadow-[0_2px_10px_rgba(234,179,8,0.28)] pt-1">
+                🎁 CONDIÇÃO ESPECIAL DE NATAL POR TEMPO LIMITADO
               </p>
 
               {/* Secure checkout seals */}
