@@ -591,7 +591,7 @@ export default function SocialProofSection({ prints = DEFAULT_CUSTOMER_PRINTS }:
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col">
         {/* ================= TRANSITION PHRASE (TIGHT & BALANCED SPACING) ================= */}
         <div className="mt-3 md:mt-4 text-center">
-          <div className="inline-flex flex-col items-center gap-1.5 max-w-2xl mx-auto">
+          <div className="inline-flex flex-col items-center gap-2 max-w-2xl mx-auto px-2">
             {/* Elegant glowing divider */}
             <div className="flex items-center justify-center gap-3 w-full">
               <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
@@ -599,16 +599,24 @@ export default function SocialProofSection({ prints = DEFAULT_CUSTOMER_PRINTS }:
               <div className="h-[1px] flex-1 max-w-[80px] bg-gradient-to-r from-transparent via-yellow-400/50 to-transparent" />
             </div>
 
-            <p className="text-lg sm:text-xl md:text-2xl font-display font-extrabold uppercase italic tracking-tight text-white drop-shadow-[0_2px_12px_rgba(234,179,8,0.28)]">
+            <p className="text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.22em] text-yellow-300/90">
               AGORA É A SUA VEZ!
+            </p>
+
+            <p className="text-xl sm:text-2xl md:text-3xl font-display font-extrabold uppercase italic tracking-tight text-white leading-tight drop-shadow-[0_2px_14px_rgba(234,179,8,0.28)]">
+              FAÇA DE{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-300 to-brand-orange px-1">
+                2027
+              </span>{" "}
+              O ANO DA SUA EVOLUÇÃO NO CONTRABAIXO!
             </p>
 
             <a
               href="#cta-section"
-              className="inline-flex items-center gap-1.5 text-xs md:text-sm font-mono font-semibold uppercase tracking-wider text-yellow-400 hover:text-amber-200 transition-colors group"
+              className="mt-1 inline-flex items-center gap-1.5 text-xs md:text-sm font-mono font-semibold uppercase tracking-wider text-yellow-400 hover:text-amber-200 transition-colors group"
             >
-              <span>APROVEITE O DESCONTO ESPECIAL DE NATAL!</span>
-              <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform" />
+              <span>APROVEITE A CONDIÇÃO ESPECIAL DE FIM DE ANO!</span>
+              <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform shrink-0" />
             </a>
           </div>
         </div>

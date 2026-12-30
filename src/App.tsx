@@ -80,12 +80,12 @@ const benefitsData: BenefitCard[] = [
   }
 ];
 
-function ChristmasMarquee({ className = "" }: { className?: string }) {
+function YearEndMarquee({ className = "" }: { className?: string }) {
   return (
     <div
       className={`w-full bg-gradient-to-r from-[#09090b] via-[#1a070a] to-[#09090b] border-y border-yellow-400/45 py-2.5 overflow-hidden select-none shadow-lg shadow-black/50 ${className}`}
     >
-      <div className="animate-christmas-marquee">
+      <div className="animate-yearend-marquee">
         {[0, 1].map((setIdx) => (
           <div key={setIdx} className="flex items-center shrink-0">
             {Array.from({ length: 8 }).map((_, itemIdx) => (
@@ -93,17 +93,14 @@ function ChristmasMarquee({ className = "" }: { className?: string }) {
                 key={`${setIdx}-${itemIdx}`}
                 className="inline-flex items-center gap-3 px-4 font-display font-black text-xs sm:text-sm uppercase tracking-[0.2em]"
               >
-                <span aria-hidden="true">🎄</span>
-                <span className="text-yellow-400">ESPECIAL DE NATAL</span>
+                <span className="text-yellow-400">ÚLTIMO DIA</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
                 <span className="text-white">40% DE DESCONTO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
-                <span className="text-amber-100">POR TEMPO LIMITADO</span>
+                <span className="text-yellow-400">ESPECIAL DE FIM DE ANO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
-                <span className="text-yellow-400">ESPECIAL DE NATAL</span>
+                <span className="text-amber-100">COMECE 2027 TOCANDO EM OUTRO NÍVEL</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
-                <span className="text-white">40% DE DESCONTO</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
               </span>
             ))}
           </div>
@@ -158,18 +155,18 @@ export default function App() {
         <p className="text-[10px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.04em] sm:tracking-[0.12em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
           <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.9)] animate-twinkle-soft hidden sm:inline-block" aria-hidden="true" />
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true">🎄</span>
+            <span aria-hidden="true">⏳</span>
             <span>
-              CONDIÇÃO ESPECIAL DE NATAL — APROVEITE{" "}
               <span className="text-yellow-300 drop-shadow-[0_0_10px_rgba(253,224,71,0.45)]">
-                40% DE DESCONTO!
-              </span>
+                ÚLTIMO DIA
+              </span>{" "}
+              DA CONDIÇÃO ESPECIAL DE FIM DE ANO!
             </span>
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.9)] animate-twinkle-soft hidden sm:inline-block" style={{ animationDelay: "1.4s" }} aria-hidden="true" />
         </p>
       </div>
-      <ChristmasMarquee className="relative z-40 border-t-0" />
+      <YearEndMarquee className="relative z-40 border-t-0" />
 
       <main className="w-full space-y-24 py-12 md:py-20">
         
@@ -185,7 +182,7 @@ export default function App() {
             </h1>
           </div>
 
-          {/* Cover Artwork directly below headline with discreet golden Christmas light accents */}
+          {/* Cover Artwork directly below headline with discreet golden year-end celebration light accents */}
           <div className="w-full max-w-sm md:max-w-md mx-auto aspect-square relative group">
             {/* Discreet golden twinkling points outside the cover frame */}
             <span className="pointer-events-none absolute -top-3 -left-3 w-2 h-2 rounded-full bg-yellow-300 shadow-[0_0_12px_rgba(253,224,71,0.95)] animate-twinkle-soft z-20" aria-hidden="true" />
@@ -237,7 +234,7 @@ export default function App() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-yellow-300/95">
-                🎁 APROVEITE SEUS 40% DE DESCONTO DE NATAL
+                ⏳ ÚLTIMO DIA PARA APROVEITAR SEUS 40% DE DESCONTO!
               </p>
             </div>
           </div>
@@ -414,14 +411,14 @@ export default function App() {
 
         {/* ================= CTA BUY SECTION ================= */}
         <section id="cta-section" className="py-12 relative z-10 w-full">
-          <ChristmasMarquee className="py-3 mb-10" />
+          <YearEndMarquee className="py-3 mb-10" />
 
           <div className="max-w-xl mx-auto px-6 text-center relative">
             <div className="absolute inset-0 bg-gradient-to-r from-[#6b121b]/40 via-brand-amber/20 to-[#6b121b]/40 rounded-3xl blur-2xl opacity-30 -z-10" />
 
-            {/* Golden & Christmas Accent Border styling */}
+            {/* Golden & Year-End Accent Border styling */}
             <div className="relative rounded-2xl p-7 sm:p-8 md:p-12 bg-gradient-to-b from-[#161224]/95 to-brand-card/95 border border-yellow-400/35 shadow-[0_20px_60px_rgba(0,0,0,0.55),0_0_35px_rgba(107,18,27,0.25)] space-y-8">
-              {/* Subtle festive corner sparkles */}
+              {/* Subtle golden celebration corner sparkles */}
               <span className="pointer-events-none absolute top-4 left-4 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)] animate-twinkle-soft" aria-hidden="true" />
               <span className="pointer-events-none absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)] animate-twinkle-soft" style={{ animationDelay: "1.5s" }} aria-hidden="true" />
               <span className="pointer-events-none absolute bottom-4 left-4 w-1 h-1 rounded-full bg-amber-200/80 shadow-[0_0_6px_rgba(253,230,138,0.8)] animate-twinkle-soft" style={{ animationDelay: "2.1s" }} aria-hidden="true" />
@@ -429,15 +426,18 @@ export default function App() {
 
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4a0e14] via-[#6b121b] to-[#4a0e14] border border-yellow-400/45 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md shadow-black/40">
-                  🎄 PROMOÇÃO ESPECIAL DE NATAL
+                  ⏳ ESPECIAL DE FIM DE ANO
                 </span>
               </div>
 
               <div className="space-y-3">
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-md mx-auto">
-                  Comece 2027 com um arsenal de novas frases na manga e leve suas linhas de baixo a outro nível.
+                  Comece 2027 com um arsenal de novas frases na manga, mais criatividade e muito mais liberdade para enriquecer suas linhas de baixo.
                 </p>
-                <div className="pt-2 flex justify-center">
+                <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-[0.14em] text-yellow-300 drop-shadow-[0_2px_10px_rgba(234,179,8,0.28)] pt-1">
+                  ÚLTIMO DIA DA CONDIÇÃO ESPECIAL!
+                </p>
+                <div className="pt-1 flex justify-center">
                   <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4a0e14] via-[#6b121b] to-[#4a0e14] border border-yellow-400/45 text-yellow-300 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-[0_0_16px_rgba(234,179,8,0.18)]">
                     40% DE DESCONTO
                   </span>
@@ -504,12 +504,12 @@ export default function App() {
                 {/* Simple shine effect */}
                 <div className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:animate-shine" />
                 
-                QUERO MEU ACESSO AGORA
+                QUERO GARANTIR MEU ACESSO AGORA
                 <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 shrink-0" />
               </motion.a>
 
               <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-yellow-300 drop-shadow-[0_2px_10px_rgba(234,179,8,0.28)] pt-1">
-                🎄 40% DE DESCONTO POR TEMPO LIMITADO
+                ⏳ APROVEITE ANTES QUE A CONDIÇÃO ESPECIAL TERMINE!
               </p>
 
               {/* Secure checkout seals */}
