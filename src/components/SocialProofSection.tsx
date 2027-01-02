@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   X, 
-  ArrowDown,
+  ArrowRight,
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
@@ -604,19 +604,23 @@ export default function SocialProofSection({ prints = DEFAULT_CUSTOMER_PRINTS }:
             </p>
 
             <p className="text-xl sm:text-2xl md:text-3xl font-display font-extrabold uppercase italic tracking-tight text-white leading-tight drop-shadow-[0_2px_14px_rgba(234,179,8,0.28)]">
-              FAÇA DE{" "}
+              COMECE{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-300 to-brand-orange px-1">
                 2027
               </span>{" "}
-              O ANO DA SUA EVOLUÇÃO NO CONTRABAIXO!
+              TOCANDO EM{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-300 to-brand-orange px-1">
+                OUTRO NÍVEL
+              </span>
+              !
             </p>
 
             <a
               href="#cta-section"
               className="mt-1 inline-flex items-center gap-1.5 text-xs md:text-sm font-mono font-semibold uppercase tracking-wider text-yellow-400 hover:text-amber-200 transition-colors group"
             >
-              <span>APROVEITE A CONDIÇÃO ESPECIAL DE FIM DE ANO!</span>
-              <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-1 transition-transform shrink-0" />
+              <span>APROVEITE A CONDIÇÃO ESPECIAL DE ANO NOVO!</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
             </a>
           </div>
         </div>

@@ -80,12 +80,12 @@ const benefitsData: BenefitCard[] = [
   }
 ];
 
-function YearEndMarquee({ className = "" }: { className?: string }) {
+function NewYearMarquee({ className = "" }: { className?: string }) {
   return (
     <div
       className={`w-full bg-gradient-to-r from-[#09090b] via-[#1a070a] to-[#09090b] border-y border-yellow-400/45 py-2.5 overflow-hidden select-none shadow-lg shadow-black/50 ${className}`}
     >
-      <div className="animate-yearend-marquee">
+      <div className="animate-newyear-marquee">
         {[0, 1].map((setIdx) => (
           <div key={setIdx} className="flex items-center shrink-0">
             {Array.from({ length: 8 }).map((_, itemIdx) => (
@@ -93,14 +93,12 @@ function YearEndMarquee({ className = "" }: { className?: string }) {
                 key={`${setIdx}-${itemIdx}`}
                 className="inline-flex items-center gap-3 px-4 font-display font-black text-xs sm:text-sm uppercase tracking-[0.2em]"
               >
-                <span className="text-yellow-400">ÚLTIMO DIA</span>
+                <span className="text-yellow-400">ESPECIAL DE ANO NOVO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
                 <span className="text-white">40% DE DESCONTO</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
-                <span className="text-yellow-400">ESPECIAL DE FIM DE ANO</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
                 <span className="text-amber-100">COMECE 2027 TOCANDO EM OUTRO NÍVEL</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block" />
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 inline-block" />
               </span>
             ))}
           </div>
@@ -155,18 +153,18 @@ export default function App() {
         <p className="text-[10px] sm:text-xs md:text-sm font-display font-extrabold tracking-[0.04em] sm:tracking-[0.12em] uppercase text-white flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
           <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.9)] animate-twinkle-soft hidden sm:inline-block" aria-hidden="true" />
           <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden="true">⏳</span>
+            <span aria-hidden="true">🚀</span>
             <span>
+              ESPECIAL DE ANO NOVO — APROVEITE{" "}
               <span className="text-yellow-300 drop-shadow-[0_0_10px_rgba(253,224,71,0.45)]">
-                ÚLTIMO DIA
-              </span>{" "}
-              DA CONDIÇÃO ESPECIAL DE FIM DE ANO!
+                40% DE DESCONTO!
+              </span>
             </span>
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.9)] animate-twinkle-soft hidden sm:inline-block" style={{ animationDelay: "1.4s" }} aria-hidden="true" />
         </p>
       </div>
-      <YearEndMarquee className="relative z-40 border-t-0" />
+      <NewYearMarquee className="relative z-40 border-t-0" />
 
       <main className="w-full space-y-24 py-12 md:py-20">
         
@@ -182,7 +180,7 @@ export default function App() {
             </h1>
           </div>
 
-          {/* Cover Artwork directly below headline with discreet golden year-end celebration light accents */}
+          {/* Cover Artwork directly below headline with discreet golden New Year light accents */}
           <div className="w-full max-w-sm md:max-w-md mx-auto aspect-square relative group">
             {/* Discreet golden twinkling points outside the cover frame */}
             <span className="pointer-events-none absolute -top-3 -left-3 w-2 h-2 rounded-full bg-yellow-300 shadow-[0_0_12px_rgba(253,224,71,0.95)] animate-twinkle-soft z-20" aria-hidden="true" />
@@ -234,7 +232,7 @@ export default function App() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-yellow-300/95">
-                ⏳ ÚLTIMO DIA PARA APROVEITAR SEUS 40% DE DESCONTO!
+                ✨ APROVEITE SEUS 40% DE DESCONTO DE ANO NOVO!
               </p>
             </div>
           </div>
@@ -411,12 +409,12 @@ export default function App() {
 
         {/* ================= CTA BUY SECTION ================= */}
         <section id="cta-section" className="py-12 relative z-10 w-full">
-          <YearEndMarquee className="py-3 mb-10" />
+          <NewYearMarquee className="py-3 mb-10" />
 
           <div className="max-w-xl mx-auto px-6 text-center relative">
             <div className="absolute inset-0 bg-gradient-to-r from-[#6b121b]/40 via-brand-amber/20 to-[#6b121b]/40 rounded-3xl blur-2xl opacity-30 -z-10" />
 
-            {/* Golden & Year-End Accent Border styling */}
+            {/* Golden & New Year Accent Border styling */}
             <div className="relative rounded-2xl p-7 sm:p-8 md:p-12 bg-gradient-to-b from-[#161224]/95 to-brand-card/95 border border-yellow-400/35 shadow-[0_20px_60px_rgba(0,0,0,0.55),0_0_35px_rgba(107,18,27,0.25)] space-y-8">
               {/* Subtle golden celebration corner sparkles */}
               <span className="pointer-events-none absolute top-4 left-4 w-1.5 h-1.5 rounded-full bg-yellow-300 shadow-[0_0_8px_rgba(253,224,71,0.9)] animate-twinkle-soft" aria-hidden="true" />
@@ -426,7 +424,7 @@ export default function App() {
 
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4a0e14] via-[#6b121b] to-[#4a0e14] border border-yellow-400/45 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-md shadow-black/40">
-                  ⏳ ESPECIAL DE FIM DE ANO
+                  🚀 ESPECIAL DE ANO NOVO 2027
                 </span>
               </div>
 
@@ -435,7 +433,7 @@ export default function App() {
                   Comece 2027 com um arsenal de novas frases na manga, mais criatividade e muito mais liberdade para enriquecer suas linhas de baixo.
                 </p>
                 <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-[0.14em] text-yellow-300 drop-shadow-[0_2px_10px_rgba(234,179,8,0.28)] pt-1">
-                  ÚLTIMO DIA DA CONDIÇÃO ESPECIAL!
+                  COMECE 2027 TOCANDO EM OUTRO NÍVEL!
                 </p>
                 <div className="pt-1 flex justify-center">
                   <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4a0e14] via-[#6b121b] to-[#4a0e14] border border-yellow-400/45 text-yellow-300 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-[0_0_16px_rgba(234,179,8,0.18)]">
@@ -509,7 +507,7 @@ export default function App() {
               </motion.a>
 
               <p className="text-xs sm:text-sm font-display font-extrabold uppercase tracking-wider text-yellow-300 drop-shadow-[0_2px_10px_rgba(234,179,8,0.28)] pt-1">
-                ⏳ APROVEITE ANTES QUE A CONDIÇÃO ESPECIAL TERMINE!
+                ✨ APROVEITE A CONDIÇÃO ESPECIAL DE ANO NOVO!
               </p>
 
               {/* Secure checkout seals */}
@@ -541,7 +539,7 @@ export default function App() {
       <footer className="w-full border-t border-white/[0.05] bg-black/40 py-10 px-6 text-center relative z-10">
         <div className="max-w-4xl mx-auto space-y-1.5 text-slate-400 text-sm">
           <p className="font-bold text-white font-display tracking-wider uppercase">BÍBLIOTECA DE FRASES PARA CONTRABAIXO</p>
-          <p className="text-xs text-slate-500">Todos os direitos reservados © 2026</p>
+          <p className="text-xs text-slate-500">Todos os direitos reservados © 2027</p>
         </div>
       </footer>
 
